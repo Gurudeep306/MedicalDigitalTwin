@@ -466,7 +466,6 @@ export default function Home() {
   const [account, setAccount] = useState<Account | null>(null)
   const [name, setName] = useState('Demo Patient')
   const [email, setEmail] = useState('patient@example.com')
-  const [password, setPassword] = useState('password')
   const [profile, setProfile] = useState<Profile>(initialProfile)
   const [selectedConditionId, setSelectedConditionId] = useState('diabetes')
   const [medicine, setMedicine] = useState('Metformin')
@@ -581,7 +580,7 @@ export default function Home() {
                 </div>
                 <div>
                   <h2>{authMode === 'login' ? 'Welcome back.' : 'Create your patient workspace.'}</h2>
-                  <p className="panel-copy">Use any account details for this demo. The session is stored locally on this device.</p>
+                  <p className="panel-copy">This is a demo, so any name works and no password is needed. It is stored only on this device. Not medical advice.</p>
                 </div>
                 <label className="field-label">
                   Name
@@ -590,10 +589,6 @@ export default function Home() {
                 <label className="field-label">
                   Email
                   <input type="email" value={email} onChange={(event) => setEmail(event.target.value)} className="field-input" />
-                </label>
-                <label className="field-label">
-                  Password
-                  <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} className="field-input" />
                 </label>
                 <button type="submit" className="primary-button">
                   <CheckCircle2 size={18} /> Continue to body profile

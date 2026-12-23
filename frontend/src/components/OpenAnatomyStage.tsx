@@ -329,7 +329,7 @@ function RealAnatomyMesh({
   skinOpacity: number
   isPlaying: boolean
 }) {
-  const object = useLoader(OBJLoader, asset.file)
+  const object = useLoader(OBJLoader, `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${asset.file}`)
   const groupRef = useRef<THREE.Group>(null)
   const materialsRef = useRef<THREE.MeshStandardMaterial[]>([])
   const stateRef = useRef({ targeted, dimmed, medicineColor, intensity, skinOpacity, isPlaying })

@@ -1,6 +1,10 @@
 # Medical Digital Twin Platform
 
-A comprehensive AI-powered medical visualization platform combining personalized human anatomy, medicine simulations, and interactive 3D rendering.
+**Live demo:** https://gurudeep306.github.io/MedicalDigitalTwin/ · **Video:** [DEMO.mp4](DEMO.mp4)
+
+> Student project for learning. It is not medical advice. The demo sign-in accepts any name and stays in your browser.
+
+A medical visualization platform combining personalized human anatomy, medicine simulations, and interactive 3D rendering.
 
 ## Project Structure
 
@@ -8,15 +12,10 @@ A comprehensive AI-powered medical visualization platform combining personalized
 project/
 ├── frontend/          # Next.js React TypeScript web application
 │   ├── src/
-│   │   ├── app/      # Next.js app directory
-│   │   ├── components/
-│   │   │   ├── 3d/   # Three.js 3D components
-│   │   │   └── ui/   # UI components
-│   │   ├── hooks/    # Custom React hooks
-│   │   ├── lib/      # Utility libraries and API clients
-│   │   ├── store/    # Zustand state management
-│   │   ├── types/    # TypeScript type definitions
-│   │   └── utils/    # Helper functions
+│   │   ├── app/         # Pages and styles
+│   │   ├── components/  # OpenAnatomyStage: the 3D body
+│   │   └── types/       # TypeScript types
+│   ├── public/models/   # 3D organ models
 │   ├── package.json
 │   ├── tsconfig.json
 │   └── tailwind.config.js
@@ -27,35 +26,33 @@ project/
 │   │   ├── core/     # Configuration and settings
 │   │   ├── models/   # SQLAlchemy database models
 │   │   ├── schemas/  # Pydantic request/response schemas
-│   │   ├── services/ # Business logic services
 │   │   ├── db/       # Database utilities
 │   │   └── main.py   # FastAPI application entry point
 │   └── requirements.txt
 │
 └── docs/            # Documentation
+```
 
 ## MVP Features (Phase 1)
 
 - ✅ 3D Anatomy Viewer
 - ✅ Medicine Search
 - ✅ Organ Highlighting
-- ✅ Side-effect Animations (ready for implementation)
+- ✅ Side-effect Animations
 
 ## Tech Stack
 
 ### Frontend
-- **Framework**: Next.js 14 + React 18
+- **Framework**: Next.js 15 + React 19
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS
 - **3D Graphics**: Three.js + React Three Fiber
-- **State Management**: Zustand
-- **HTTP Client**: Axios
+- **State Management**: React hooks
 
 ### Backend
 - **Framework**: FastAPI
 - **Language**: Python 3.11+
-- **Database**: PostgreSQL (optional)
-- **ORM**: SQLAlchemy
+- **Data**: sample data in memory (the website does not call this API yet)
 
 ## Quick Start
 
@@ -73,6 +70,7 @@ Open [http://localhost:3000](http://localhost:3000)
 
 ```bash
 cd backend
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python -m app.main
 ```
@@ -130,6 +128,10 @@ Backend runs at [http://localhost:8000](http://localhost:8000)
 3. Implement Three.js 3D anatomy viewer
 4. Connect to medical databases (DrugBank, OpenFDA)
 5. Build medicine interaction simulation engine
+
+## Credits
+
+3D anatomy models: BodyParts3D, © The Database Center for Life Science, licensed under CC Attribution-Share Alike 2.1 Japan.
 
 ## License
 
